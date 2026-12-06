@@ -1,0 +1,51 @@
+/*
+ * Matter flash layout for the b-parasite (nRF52840, 1 MB flash), no bootloader.
+ * Based on nrf/dts/samples/matter/nrf52840_partitions.dtsi from NCS v3.4.3.
+ *
+ *   0x000000 - 0x0F6FFF  slot0 (application, 988 KB)
+ *   0x0F7000 - 0x0F7FFF  factory data (4 KB)
+ *   0x0F8000 - 0x0FFFFF  storage (32 KB)
+ */
+
+/delete-node/ &boot_partition;
+/delete-node/ &slot0_partition;
+/delete-node/ &slot1_partition;
+/delete-node/ &scratch_partition;
+/delete-node/ &storage_partition;
+
+&flash0 {
+	partitions {
+		ranges;
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		slot0_partition: partition@0 {
+			compatible = "zephyr,mapped-partition";
+			label = "image-0";
+			reg = <0x00000000 DT_SIZE_K(988)>;
+		};
+
+		factory_data_partition: partition@f7000 {
+			compatible = "zephyr,mapped-partition";
+			label = "factory-data";
+			reg = <0x000f7000 DT_SIZE_K(4)>;
+		};
+
+		storage_partition: partition@f8000 {
+			compatible = "zephyr,mapped-partition";
+			label = "storage";
+			reg = <0x000f8000 DT_SIZE_K(32)>;
+		};
+	};
+};
+
+/* Needed by CONFIG_NCS_SAMPLE_MATTER_WATCHDOG (release configuration). */
+/ {
+	aliases {
+		watchdog0 = &wdt0;
+	};
+};
+
+&wdt0 {
+	status = "okay";
+};

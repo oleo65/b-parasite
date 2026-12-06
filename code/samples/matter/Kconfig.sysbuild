@@ -1,0 +1,12 @@
+# No bootloader: the b-parasite has no OTA-capable layout yet (see README).
+choice BOOTLOADER
+	default BOOTLOADER_NONE
+endchoice
+
+config MATTER_OTA
+	default n
+
+config MATTER_FACTORY_DATA_GENERATE
+	default n
+
+source "share/sysbuild/Kconfig"
